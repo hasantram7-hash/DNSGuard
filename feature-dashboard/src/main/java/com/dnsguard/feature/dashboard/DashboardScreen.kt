@@ -66,7 +66,7 @@ fun DashboardScreen(
 ) {
     var selectedMode by remember { mutableStateOf(GameModePreset.OPEN_WORLD) }
     val isActive = snapshot.protectionState == ProtectionState.PROTECTED
-    val isBusy = snapshot.protectionState == ProtectionState.CONNECTING || snapshot.protectionState == ProtectionState.RECONNECTING
+    val isBusy = snapshot.protectionState == ProtectionState.CONNECTING
     val pingText = snapshot.averageLatencyMs?.let { "$it ms" } ?: "—"
     val totalQueries = snapshot.totalAllowed + snapshot.totalBlocked
 
@@ -427,7 +427,7 @@ fun DashboardScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
-                            text = "DNS: ${snapshot.activeProvider.name}  •  ${snapshot.activeBlocklistCount} Blocklists",
+                            text = "DNS: ${snapshot.activeProvider?.name ?: "Cloudflare DoH"}  •  ${snapshot.activeBlocklistCount} Blocklists",
                             fontFamily = FontFamily.SansSerif,
                             fontStyle = FontStyle.Normal,
                             fontSize = 13.sp,
