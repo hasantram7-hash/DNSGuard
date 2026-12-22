@@ -109,7 +109,7 @@ class MainActivity : ComponentActivity() {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(LiquidGlassPalette.BackgroundBrush)
+                        .background(androidx.compose.material3.MaterialTheme.colorScheme.background)
                         .statusBarsPadding()
                 ) {
                 NavHost(navController = nav, startDestination = startRoute) {
@@ -149,6 +149,7 @@ class MainActivity : ComponentActivity() {
                         )
                         DashboardScreen(
                             snapshot = snapshot,
+                            shieldLogo = painterResource(R.drawable.ic_launcher_foreground),
                             heroBackground = painterResource(R.drawable.hero_crystal_shield),
                             modeBackgrounds = mapOf(
                                 GameModePreset.OPEN_WORLD to painterResource(R.drawable.bg_mode_open_world),
