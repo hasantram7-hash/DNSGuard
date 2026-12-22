@@ -9,10 +9,6 @@ import okhttp3.Request
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-/**
- * Public HTTPS RDAP client (rdap.org) with clear source attribution and rate-limit handling.
- * Does not fabricate registration details or expose private PII.
- */
 class RdapLookupClient {
     private val client = OkHttpClient.Builder()
         .connectTimeout(8, TimeUnit.SECONDS)
@@ -37,11 +33,11 @@ class RdapLookupClient {
                         error = "Registration record unavailable (HTTP ${resp.code}).")
                 }
                 val body = resp.body?.string().orEmpty()
-                val nameservers = Regex(""ldhName"\s*:\s*"([^"]+)"")
+                val nameservers = Regex("\"ldhName\"\\s*:\\s*\"([^\"]+)\"")
                     .findAll(body).map { it.groupValues[1] }.distinct().toList()
-                val statuses = Regex(""status"\s*:\s*\[([^\]]+)\]")
+                val statuses = Regex("\"status\"\\s*:\\s*\\[([^\\]]+)\\]")
                     .find(body)?.groupValues?.get(1)
-                    ?.let { Regex(""([^"]+)"").findAll(it).map { m -> m.groupValues[1] }.toList() }
+                    ?.let { Regex("\"([^\"]+)\"").findAll(it).map { m -> m.groupValues[1] }.toList() }
                     .orEmpty()
 
                 RdapInfo(
@@ -49,9 +45,9 @@ class RdapLookupClient {
                     registrar = null,
                     status = statuses,
                     nameservers = nameservers,
-                    registeredDate = Regex(""eventAction"\s*:\s*"registration"[^}]*"eventDate"\s*:\s*"([^"]+)"")
+                    registeredDate = Regex("\"eventAction\"\\s*:\\s*\"registration\"[^}]*\"eventDate\"\\s*:\\s*\"([^\"]+)\"")
                         .find(body)?.groupValues?.get(1),
-                    expirationDate = Regex(""eventAction"\s*:\s*"expiration"[^}]*"eventDate"\s*:\s*"([^"]+)"")
+                    expirationDate = Regex("\"eventAction\"\\s*:\\s*\"expiration\"[^}]*\"eventDate\"\\s*:\\s*\"([^\"]+)\"")
                         .find(body)?.groupValues?.get(1),
                     note = "Private contact fields are omitted. Some TLDs restrict public RDAP data."
                 )

@@ -40,7 +40,7 @@ object BlocklistIntelligence {
                 line.startsWith("||") && line.endsWith("^") -> line.removePrefix("||").removeSuffix("^")
                 line.startsWith("0.0.0.0 ") || line.startsWith("127.0.0.1 ") ||
                     line.startsWith("::1 ") || line.startsWith(":: ") ->
-                    line.split(Regex("\s+")).getOrNull(1).orEmpty()
+                    line.split(Regex("\\s+")).getOrNull(1).orEmpty()
                 !line.contains(' ') && !line.contains('	') -> line
                 else -> ""
             }

@@ -28,7 +28,7 @@ class SuiteUnitTests {
         val valid = QrConfigCodec.validateAndDecode(encoded)
         assertTrue(valid is QrImportValidation.Valid)
 
-        val rejected = QrConfigCodec.validateAndDecode("{"password":"1234"}")
+        val rejected = QrConfigCodec.validateAndDecode("{\"password\":\"1234\"}")
         assertTrue(rejected is QrImportValidation.Invalid)
 
         val scriptRejected = QrConfigCodec.validateAndDecode("<script>alert(1)</script>")

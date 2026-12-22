@@ -16,6 +16,6 @@ android {
 
 dependencies {
     implementation(project(":core"))
-    implementation(project(":core-database"))
+    api(project(":core-database"))
     implementation(libs.kotlinx.coroutines.core)
 }
