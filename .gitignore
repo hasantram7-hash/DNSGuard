@@ -1,0 +1,32 @@
+# Gradle / Build outputs
+.gradle/
+build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local SDK & machine-specific config
+local.properties
+
+# Android Studio / IDE files
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets, environment files & signing keys (NEVER COMMIT)
+.env
+.env.*
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+*firebase*adminsdk*.json
+secrets.properties
+
+# Generated binaries / signing artifacts
+*.apk
+*.aab
+*.idsig
+*.hprof
