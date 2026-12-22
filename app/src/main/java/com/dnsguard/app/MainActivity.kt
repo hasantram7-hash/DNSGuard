@@ -6,7 +6,14 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import com.dnsguard.feature.dashboard.GameModePreset
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -99,6 +106,12 @@ class MainActivity : ComponentActivity() {
                     else -> "dashboard"
                 }
 
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(LiquidGlassPalette.BackgroundBrush)
+                        .statusBarsPadding()
+                ) {
                 NavHost(navController = nav, startDestination = startRoute) {
                     composable("onboarding") {
                         OnboardingScreen(onContinue = {
@@ -136,6 +149,12 @@ class MainActivity : ComponentActivity() {
                         )
                         DashboardScreen(
                             snapshot = snapshot,
+                            heroBackground = painterResource(R.drawable.hero_crystal_shield),
+                            modeBackgrounds = mapOf(
+                                GameModePreset.OPEN_WORLD to painterResource(R.drawable.bg_mode_open_world),
+                                GameModePreset.COMPETITIVE_FPS to painterResource(R.drawable.bg_mode_fps),
+                                GameModePreset.CLOUD_GAMING to painterResource(R.drawable.bg_mode_cloud)
+                            ),
                             onToggleProtection = {
                                 if (vpnState == ProtectionState.PROTECTED || vpnState == ProtectionState.CONNECTING) {
                                     stopVpnService()
@@ -275,6 +294,7 @@ class MainActivity : ComponentActivity() {
                     composable("about") {
                         AboutPrivacyScreen(onBack = { nav.popBackStack() })
                     }
+                }
                 }
             }
         }

@@ -9,6 +9,10 @@ import okhttp3.Request
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
+/**
+ * Public HTTPS RDAP client (rdap.org) with clear source attribution and rate-limit handling.
+ * Does not fabricate registration details or expose private PII.
+ */
 class RdapLookupClient {
     private val client = OkHttpClient.Builder()
         .connectTimeout(8, TimeUnit.SECONDS)
