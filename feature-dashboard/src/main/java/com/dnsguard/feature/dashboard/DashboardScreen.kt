@@ -434,7 +434,7 @@ private fun TelemetryCard(
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = valueColor,
-                style = LocalTextStyle.current.copy(fontFeatureSettings = "tnum")
+                fontFeatureSettings = "tnum"
             )
             Text(
                 label,
