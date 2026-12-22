@@ -24,8 +24,8 @@ object DiagnosticReportBuilder {
             "None"
         } else if (redactSensitive) {
             recentError
-                .replace(Regex("\b(?:\d{1,3}\.){3}\d{1,3}\b"), "[REDACTED_IP]")
-                .replace(Regex("https://\S+"), "[REDACTED_URL]")
+                .replace(Regex("""\b(?:\d{1,3}\.){3}\d{1,3}\b"""), "[REDACTED_IP]")
+                .replace(Regex("""https://\S+"""), "[REDACTED_URL]")
         } else {
             recentError
         }
